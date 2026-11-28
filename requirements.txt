@@ -1,28 +1,33 @@
-# Core Deep Learning & Audio
-torch>=2.0.0
-torchvision>=0.15.0
-torchaudio>=2.0.0
-torchdiffeq>=0.2.3
+# instrument-notes-generative — dependencias
+# Probado en Kaggle con Python 3.13 y GPU Tesla T4 (CUDA 12.x).
+# En Colab (Python 3.10) también funciona: las versiones mínimas son compatibles.
+#
+# Nota: torch y torchaudio se publican en pares; instalá la misma versión de ambos
+# (p. ej. `pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124`).
 
-# Audio processing & Analysis
-librosa>=0.10.0
+# ── Deep Learning ────────────────────────────────────────────────────────────
+torch>=2.4.0
+torchaudio>=2.4.0
+
+# ── Modelos preentrenados (juez AST) ─────────────────────────────────────────
+transformers>=4.40.0
+
+# ── Audio: carga, STFT, mel y Griffin-Lim ────────────────────────────────────
+librosa>=0.10.1
 soundfile>=0.12.1
-scipy>=1.10.0
+scipy>=1.11.0
 
-# Transformer models & Hugging Face (para evaluadores de audio como AST)
-transformers>=4.30.0
-datasets>=2.14.0
+# ── Cómputo científico, métricas y gráficos ──────────────────────────────────
+numpy>=1.26.0,<3.0.0
+pandas>=2.1.0
+scikit-learn>=1.3.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tqdm>=4.66.0
 
-# Scientific computing, metrics & visualization
-numpy>=1.23.0,<2.0.0
-pandas>=2.0.0
-scikit-learn>=1.2.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-tqdm>=4.65.0
+# ── Integración con Kaggle / Colab ───────────────────────────────────────────
+kagglehub>=0.3.0
 
-# Kaggle / Colab dataset integration
-kagglehub>=0.2.0
-
-# Jupyter environment
+# ── Entorno Jupyter (display de audio y barras de progreso) ──────────────────
+ipython>=8.0.0
 ipywidgets>=8.0.0
