@@ -1,15 +1,5 @@
-# De ruido a una nota
 
 ## VAE vs Flow Matching para generar instrumentos, con un juez AST independiente
-
-**Proyecto Final — Inteligencia Artificial II · UNCuyo**  
-**Enzo Palau · Legajo 13686**  
-**Muestra de avance**
-
----
-
-> **La idea:**  Generar la representación tiempo-frecuencia (espectograma) de una nota a partir de dos datos —familia de instrumento y altura— y evaluar si un clasificador independiente reconoce la familia en las muestras generadas (vae y fm).
-
 
 
 ## 1. La idea
@@ -23,10 +13,10 @@ nota real (.wav)
       │
       ▼
 mel 128×128 ──► C-VAE / Flow Matching ──► mel generado
-                                                │
-                        ┌───────────────────────┴───────────────┐
-                        ▼                                       ▼
-                   juez AST                              Griffin-Lim
+      |                                          │
+      |                  ┌───────────────────────┴───────────────┐
+      |                  ▼                                       ▼
+      |-------------> juez AST                              Griffin-Lim
                         │                                       │
                         ▼                                       ▼
                 familia predicha                            audio
@@ -37,8 +27,6 @@ Hay dos condiciones:
 - **Familia**: brass, guitar, keyboard o string.
 - **Altura**: pitch MIDI. La grilla de generación es 36, 48, 60, 72 y 84.
 
-
-**¿Por qué un juez y no solo FID?** Las métricas de distribución dicen si el conjunto se parece al real, pero no si la familia pedida está ahí. El juez responde la pregunta del anteproyecto: *dado este mel generado, ¿se reconoce la familia que pedí?* Se entrena solo con notas reales y se congela durante el torneo.
 
 ---
 
@@ -117,7 +105,7 @@ El C-VAE comprime el mel en dos latentes: uno **global** de 64 dimensiones (el t
 
 - **14.25 M** de parámetros, batch 64, `lr=4e-4`, máximo 70 épocas.
 - Early stopping en la época 34; mejor checkpoint en la 18 según el score de muestras.
-- KL objetivo de 35 nats para z1 y 25 para z2; el mejor modelo quedó en 32.8 y 24.2. Quedaron 47 de 64 unidades activas en z1.
+- KL objetivo de 35 nats para z1 y 25 para z2; el mejor modelo quedó en 32.8 y 24.2.
 - Reconstrucción L1 **0.064**; en su propia medición, **98.8%** de las muestras cae a ±1 semitono del pitch pedido.
 - Diversidad 0.225 ; FID-lite 0.12 (mejor que el baseline 0.28).
 
