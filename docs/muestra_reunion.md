@@ -170,7 +170,7 @@ El torneo es la parte central. Todos los candidatos pasan por el mismo juez, las
 - **Baseline de media**: para cada `(familia, pitch)` se calcula el mel promedio del train y se replica 4 veces. Tiene diversidad cero por construcción.
 - **VAE**: 80 muestras del prior, temperatura (0.85, 0.9).
 - **CFM**: 80 muestras, 50 pasos de Euler.
-- **Referencia real**: 77 muestras de test en las mismas condiciones. Keyboard tiene solo 6; algunas celdas tienen 0.
+
 
 El juez es el FullFT del notebook 02, congelado. Se entrenó **antes** de que existieran las muestras: no pudo memorizarlas.
 
@@ -178,7 +178,6 @@ El juez es el FullFT del notebook 02, congelado. Se entrenó **antes** de que ex
 
 | Candidato | n | Accuracy | F1 macro | Confianza media |
 |---|---:|---:|---:|---:|
-| **Real (test, 20 condiciones)** | 77 | 0.922 | 0.895 | 0.898 |
 | **Baseline de media** | 80 | 0.650 | 0.571 | 0.896 |
 | **C-VAE** | 80 | 0.638 | 0.585 | 0.893 |
 | **Flow Matching** | 80 | **1.000** | **1.000** | **0.921** |
